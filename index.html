@@ -513,7 +513,26 @@ function createFallingPetals() {
     }, 350);
 
 }
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+function startMusic() {
+  bgMusic.play().then(() => {
+    musicBtn.textContent = '🔊';
+  }).catch(() => {});
+}
+
+function toggleMusic() {
+  if (bgMusic.paused) {
+    bgMusic.play().then(() => musicBtn.textContent = '🔊').catch(() => {});
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = '🔇';
+  }
+}
 </script>
+<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
 </body>
 </html>
  
