@@ -331,6 +331,8 @@ button:hover {
         I hope this year brings us more beautiful memories. ❤️
 </p>
 </section>
+    <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
 <script>
 
 const messages = [
@@ -556,9 +558,14 @@ function toggleMusic() {
     musicBtn.textContent = '🔇';
   }
 }
+    document.addEventListener('click', (e) => {
+  if (e.target && e.target.id !== 'musicBtn') {
+    startMusic();
+  }
+}, { once: true });
 </script>
-<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
-<button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
+
+
 </body>
 </html>
  
