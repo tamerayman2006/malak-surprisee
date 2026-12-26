@@ -543,21 +543,49 @@ function createFallingPetals() {
 }
 const bgMusic = document.getElementById('bgMusic');
 const musicBtn = document.getElementById('musicBtn');
-
 function startMusic() {
-  bgMusic.play().then(() => {
-    musicBtn.textContent = '🔊';
-  }).catch(() => {});
+
+  const audio = document.getElementById('bgMusic');
+
+  const btn = document.getElementById('musicBtn');
+
+  if (!audio) return;
+
+  audio.muted = false;
+
+  audio.volume = 1;
+
+  audio.play().then(() => {
+
+    if (btn) btn.textContent = '🔊';
+
+  }).catch((err) => console.error('Audio start error:', err));
+
 }
 
 function toggleMusic() {
-  if (bgMusic.paused) {
-    bgMusic.play().then(() => musicBtn.textContent = '🔊').catch(() => {});
+
+  const audio = document.getElementById('bgMusic');
+
+  const btn = document.getElementById('musicBtn');
+
+  if (!audio) return;
+
+  if (audio.paused) {
+
+    startMusic();
+
   } else {
-    bgMusic.pause();
-    musicBtn.textContent = '🔇';
+
+    audio.pause();
+
+    if (btn) btn.textContent = '🔇';
+
   }
+
 }
+ 
+
     document.addEventListener('click', (e) => {
   if (e.target && e.target.id !== 'musicBtn') {
     startMusic();
