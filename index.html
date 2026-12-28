@@ -358,7 +358,172 @@ button:hover {
   }
 
 }
- 
+#starsPage {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 28px 16px 40px;
+
+  text-align: center;
+
+}
+
+.stars-title {
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+
+  color: #ffd6e7;
+
+  text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
+
+}
+
+.stars-subtitle {
+
+  font-size: 1rem;
+
+  color: rgba(255, 255, 255, 0.8);
+
+}
+
+.star-heart-stage {
+
+  position: relative;
+
+  width: min(360px, 92vw);
+
+  aspect-ratio: 320 / 290;
+
+  margin: 4px auto;
+
+}
+
+.heart-guide {
+
+  width: 100%;
+
+  height: 100%;
+
+  fill: none;
+
+  stroke: rgba(255, 130, 185, 0.28);
+
+  stroke-width: 2;
+
+  stroke-dasharray: 6 8;
+
+  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.2));
+
+}
+
+.star-node {
+
+  position: absolute;
+
+  left: var(--x);
+
+  top: var(--y);
+
+  transform: translate(-50%, -50%);
+
+  width: 46px;
+
+  height: 46px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 214, 231, 0.45);
+
+  background: rgba(20, 10, 22, 0.85);
+
+  color: #ffd6e7;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  box-shadow: 0 0 14px rgba(255, 105, 180, 0.25);
+
+}
+
+.star-node:hover {
+
+  transform: translate(-50%, -50%) scale(1.12);
+
+}
+
+.star-node.visited {
+
+  background: rgba(255, 79, 145, 0.25);
+
+  border-color: #ff8ec2;
+
+  box-shadow: 0 0 18px rgba(255, 105, 180, 0.65);
+
+}
+
+.star-node.active {
+
+  transform: translate(-50%, -50%) scale(1.2);
+
+  background: #ff4f91;
+
+  color: #fff;
+
+  box-shadow: 0 0 24px rgba(255, 105, 180, 0.95);
+
+}
+
+.star-message-box {
+
+  width: min(520px, 92vw);
+
+  min-height: 92px;
+
+  padding: 14px 18px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 182, 213, 0.25);
+
+  backdrop-filter: blur(6px);
+
+}
+
+.star-counter {
+
+  display: inline-block;
+
+  font-size: 0.85rem;
+
+  color: #ff9bc9;
+
+  margin-bottom: 6px;
+
+}
+
+.star-message-text {
+
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+
+  line-height: 1.85;
+
+  color: #fff;
+
+}
+  
   
 </style>
 </head>
@@ -380,7 +545,31 @@ button:hover {
 <h1 id="messageTitle">A Little Message For You</h1>
 <p class="message" id="loveMessage"></p>
 <button id="nextButton" onclick="nextMessage()">Next ❤️</button>
+    
 </section>
+<section class="page hidden" id="starsPage">
+<h2 class="stars-title">Pick A Star For You ✨</h2>
+<p class="stars-subtitle" dir="rtl" lang="ar">اضْغَطِي عَلَى كُلِّ نَجْمَةٍ لِتَقْرَأِي رِسَالَتَهَا</p>
+<div class="star-heart-stage" aria-label="Heart outline made of 8 stars">
+<svg class="heart-guide" viewBox="0 0 320 290" aria-hidden="true">
+<path d="M160 264 C160 264 32 178 32 94 C32 50 66 22 104 22 C132 22 150 38 160 58 C170 38 188 22 216 22 C254 22 288 50 288 94 C288 178 160 264 160 264 Z" />
+</svg>
+<button type="button" class="star-node" style="--x: 50%; --y: 19%;" data-star="0" aria-label="Star 1">✦</button>
+<button type="button" class="star-node" style="--x: 25%; --y: 13%;" data-star="1" aria-label="Star 2">✦</button>
+<button type="button" class="star-node" style="--x: 75%; --y: 13%;" data-star="2" aria-label="Star 3">✦</button>
+<button type="button" class="star-node" style="--x: 11%; --y: 37%;" data-star="3" aria-label="Star 4">✦</button>
+<button type="button" class="star-node" style="--x: 89%; --y: 37%;" data-star="4" aria-label="Star 5">✦</button>
+<button type="button" class="star-node" style="--x: 25%; --y: 66%;" data-star="5" aria-label="Star 6">✦</button>
+<button type="button" class="star-node" style="--x: 75%; --y: 66%;" data-star="6" aria-label="Star 7">✦</button>
+<button type="button" class="star-node" style="--x: 50%; --y: 91%;" data-star="7" aria-label="Star 8">✦</button>
+</div>
+<div class="star-message-box" id="starMessageBox" dir="rtl" lang="ar">
+<span class="star-counter" id="starCounter">0 / 8 نُجُومٍ</span>
+<p class="star-message-text" id="starMessageText">اخْتَارِي أَيَّ نَجْمَةٍ مِنْ مُحِيطِ الْقَلْبِ لِتَبْدَأَ الرَّسَائِل.</p>
+</div>
+<button type="button" class="next-btn" id="goFinalBtn" onclick="goToFinalPage()">Continue To Final 💗</button>
+</section>
+     
 <section class="page hidden" id="finalPage">
 <div class="flower-heart" id="flowerHeart"></div>
 <h1 class="final-text">Happy New Year Malak 🫂❤️</h1>
@@ -394,6 +583,7 @@ button:hover {
 </section>
     <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
 <button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
+ 
 <script>
 
 const messages = [
@@ -652,6 +842,73 @@ function toggleMusic() {
     startMusic();
   }
 }, { once: true });
+   const starMessages = [
+
+  'نَجْمَةُ الْقَلْبِ: أَنْتِ أَجْمَلُ بِدَايَةٍ لِكُلِّ عَامٍ.',
+
+  'الْيَسَارُ الْعُلْوِيُّ: ضِحْكَتُكِ تَكْفِي لِتُغَيِّرَ يَوْمِي كُلَّهُ.',
+
+  'الْيَمِينُ الْعُلْوِيُّ: حُضُورُكِ طُمَأْنِينَةٌ لَا تُشْبِهُ شَيْئًا.',
+
+  'جَنَاحُ الْقَلْبِ الْأَيْسَرُ: شُكْرًا لِكُلِّ تَفْصِيلٍ صَغِيرٍ بَيْنَنَا.',
+
+  'جَنَاحُ الْقَلْبِ الْأَيْمَنُ: مَعَكِ حَتَّى الْأَيَّامُ الْعَادِيَّةُ تَلْمَعُ.',
+
+  'نَجْمَةُ الْحَنِينِ: وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ أَكْثَر.',
+
+  'نَجْمَةُ الْوَفَاءِ: مَكَانُكِ ثَابِتٌ لَا يُنَافِسُهُ أَحَدٌ.',
+
+  'قِمَّةُ الْقَلْبِ: وَفِي كُلِّ سَنَةٍ أَتَمَنَّاكِ مِنْ جَدِيدٍ.'
+
+];
+
+const openedStars = new Set();
+
+document.querySelectorAll('.star-node').forEach((btn) => {
+
+  btn.addEventListener('click', () => {
+
+    const idx = Number(btn.dataset.star);
+
+    document.querySelectorAll('.star-node').forEach((n) => n.classList.remove('active'));
+
+    btn.classList.add('active', 'visited');
+
+    openedStars.add(idx);
+
+    const textEl = document.getElementById('starMessageText');
+
+    const counterEl = document.getElementById('starCounter');
+
+    if (textEl) textEl.textContent = starMessages[idx] || '';
+
+    if (counterEl) counterEl.textContent = `${openedStars.size} / ${starMessages.length} نُجُومٍ`;
+
+  });
+
+});
+
+function showStarsPage() {
+
+  document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+
+  const starsPage = document.getElementById('starsPage');
+
+  if (starsPage) starsPage.classList.remove('hidden');
+
+}
+
+function goToFinalPage() {
+
+  document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+
+  const finalPage = document.getElementById('finalPage');
+
+  if (finalPage) finalPage.classList.remove('hidden');
+
+}
+
+    
 </script>
 
 
