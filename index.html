@@ -5,54 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Malak ❤️</title>
 <style>
-    .year-love-line {
-  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
-        line-height:1.85;
-  letter-spacing: 0.2px;
-        margin : 14x auto 22px;
-        max-width:90%;
-        color: #ffd6e7;
-  text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
-    width : fit-content;
-        white-space :nowrap;
-}
-    #intro .year-love-line +p,
-    #intro p{
-        margin-top : 18px;
-        margin-bottom: 24px;
-    }
-    #intro button,
-    #intro .btn,
-    #intro a[class*="btn"]{
-        margin-top:14px;}
-    #musicBtn {
 
-  position: fixed;
+  .year-love-line {
 
-  top: 16px;
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
 
-  right: 16px;
+    line-height: 1.85;
 
-  z-index: 9999;
+    letter-spacing: 0.2px;
 
-  background: rgba(0, 0, 0, 0.65);
+    margin: 14px auto 22px;
 
-  color: #fff;
+    max-width: 90%;
 
-  border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffd6e7;
 
-  border-radius: 999px;
+    text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
 
-  padding: 8px 12px;
+    width: fit-content;
 
-  font-size: 18px;
+    white-space: nowrap;
 
-  cursor: pointer;
+  }
 
-}
- 
+  #intro .year-love-line + p,
 
-* {
+  #intro p {
+
+    margin-top: 18px;
+
+    margin-bottom: 24px;
+
+  }
+
+  #intro button,
+
+  #intro .btn,
+
+  #intro a[class*="btn"] {
+
+    margin-top: 14px;
+
+  }
+
+  #musicBtn {
+
+    position: fixed;
+
+    top: 16px;
+
+    right: 16px;
+
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: #fff;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 999px;
+
+    padding: 8px 12px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+  }
+
+  * {
 
     margin: 0;
 
@@ -60,9 +82,9 @@
 
     box-sizing: border-box;
 
-}
+  }
 
-body {
+  body {
 
     background: #080204;
 
@@ -72,9 +94,9 @@ body {
 
     overflow-x: hidden;
 
-}
+  }
 
-.page {
+  .page {
 
     min-height: 100vh;
 
@@ -90,15 +112,15 @@ body {
 
     padding: 25px;
 
-}
+  }
 
-.hidden {
+  .hidden {
 
     display: none !important;
 
-}
+  }
 
-h1 {
+  h1 {
 
     color: #e9a0aa;
 
@@ -106,9 +128,9 @@ h1 {
 
     margin-bottom: 25px;
 
-}
+  }
 
-.message {
+  .message {
 
     max-width: 500px;
 
@@ -120,9 +142,9 @@ h1 {
 
     margin-bottom: 30px;
 
-}
+  }
 
-button {
+  button {
 
     padding: 14px 30px;
 
@@ -140,9 +162,9 @@ button {
 
     transition: .3s;
 
-}
+  }
 
-button:hover {
+  button:hover {
 
     background: #a00032;
 
@@ -150,11 +172,11 @@ button:hover {
 
     transform: scale(1.05);
 
-}
+  }
 
-/* Intro Heart */
+  /* Intro Heart */
 
-.heart {
+  .heart {
 
     font-size: 35px;
 
@@ -164,21 +186,21 @@ button:hover {
 
     margin-bottom: 25px;
 
-}
+  }
 
-@keyframes beat {
+  @keyframes beat {
 
     50% {
 
-        transform: scale(1.25);
+      transform: scale(1.25);
 
     }
 
-}
+  }
 
-/* Flower Heart */
+  /* Flower Heart */
 
-.flower-heart {
+  .flower-heart {
 
     position: relative;
 
@@ -188,9 +210,9 @@ button:hover {
 
     margin: 0 auto 20px;
 
-}
+  }
 
-.flower {
+  .flower {
 
     position: absolute;
 
@@ -206,49 +228,39 @@ button:hover {
 
     filter: drop-shadow(0 0 5px #71001d);
 
-}
+  }
 
-.flower svg {
-
-    width: 100%;
-
-    height: 100%;
-
-    overflow: visible;
-
-}
-
-@keyframes grow {
+  @keyframes grow {
 
     0% {
 
-        transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+      transform: translate(-50%, -50%) scale(0) rotate(-30deg);
 
-        opacity: 0;
+      opacity: 0;
 
     }
 
     70% {
 
-        transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
+      transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
 
-        opacity: 1;
+      opacity: 1;
 
     }
 
     100% {
 
-        transform: translate(-50%, -50%) scale(1) rotate(0);
+      transform: translate(-50%, -50%) scale(1) rotate(0);
 
-        opacity: 1;
+      opacity: 1;
 
     }
 
-}
+  }
 
-/* Final Message */
+  /* Final Message */
 
-.final-text {
+  .final-text {
 
     font-size: clamp(26px, 6vw, 43px);
 
@@ -260,9 +272,9 @@ button:hover {
 
     animation: showText 2s ease 3s forwards;
 
-}
+  }
 
-.subtitle {
+  .subtitle {
 
     color: #e6c0c8;
 
@@ -274,21 +286,21 @@ button:hover {
 
     animation: showText 2s ease 4s forwards;
 
-}
+  }
 
-@keyframes showText {
+  @keyframes showText {
 
     to {
 
-        opacity: 1;
+      opacity: 1;
 
     }
 
-}
+  }
 
-/* Falling Petals */
+  /* Falling Petals */
 
-.petal {
+  .petal {
 
     position: fixed;
 
@@ -302,242 +314,237 @@ button:hover {
 
     z-index: 5;
 
-}
+  }
 
-@keyframes fall {
+  @keyframes fall {
 
     to {
 
-        transform: translateY(110vh) rotate(500deg);
+      transform: translateY(110vh) rotate(500deg);
 
-        opacity: 0;
+      opacity: 0;
 
     }
 
-}
-@media (max-width: 600px) {
+  }
 
-  .year-love-line {
+  @media (max-width: 600px) {
 
-    font-size: clamp(1.35rem, 5.4vw, 1.85rem) !important;
+    .year-love-line {
 
-    line-height: 1.95 !important;
+      font-size: clamp(1.35rem, 5.4vw, 1.85rem) !important;
 
-    margin: 14px auto 22px !important;
+      line-height: 1.95 !important;
 
-    max-width: 96% !important;
+      margin: 14px auto 22px !important;
 
-    white-space: nowrap !important;
+      max-width: 96% !important;
+
+      white-space: nowrap !important;
+
+    }
+
+    #intro p {
+
+      margin-top: 16px !important;
+
+      margin-bottom: 24px !important;
+
+    }
+
+    #intro button,
+
+    #intro .btn,
+
+    #intro a[class*="btn"] {
+
+      margin-top: 16px !important;
+
+    }
+
+    #musicBtn {
+
+      top: max(14px, env(safe-area-inset-top)) !important;
+
+      right: max(14px, env(safe-area-inset-right)) !important;
+
+    }
 
   }
 
-  #intro p {
+  #starsPage {
 
-    margin-top: 16px !important;
+    display: flex;
 
-    margin-bottom: 24px !important;
+    flex-direction: column;
 
-  }
+    align-items: center;
 
-  #intro button,
+    justify-content: center;
 
-  #intro .btn,
+    gap: 14px;
 
-  #intro a[class*="btn"] {
+    padding: 28px 16px 40px;
 
-    margin-top: 16px !important;
-
-  }
-
-  #musicBtn {
-
-    top: max(14px, env(safe-area-inset-top)) !important;
-
-    right: max(14px, env(safe-area-inset-right)) !important;
+    text-align: center;
 
   }
 
-}
-#starsPage {
+  .stars-title {
 
-  display: flex;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
 
-  flex-direction: column;
+    color: #ffd6e7;
 
-  align-items: center;
+    text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
 
-  justify-content: center;
+  }
 
-  gap: 14px;
+  .stars-subtitle {
 
-  padding: 28px 16px 40px;
+    font-size: 1rem;
 
-  text-align: center;
+    color: rgba(255, 255, 255, 0.8);
 
-}
+  }
 
-.stars-title {
+  .star-heart-stage {
 
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
+    position: relative;
 
-  color: #ffd6e7;
+    width: min(360px, 92vw);
 
-  text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
+    aspect-ratio: 320 / 290;
 
-}
+    margin: 4px auto;
 
-.stars-subtitle {
+  }
 
-  font-size: 1rem;
+  .heart-guide {
 
-  color: rgba(255, 255, 255, 0.8);
+    width: 100%;
 
-}
+    height: 100%;
 
-.star-heart-stage {
+    fill: none;
 
-  position: relative;
+    stroke: rgba(255, 130, 185, 0.28);
 
-  width: min(360px, 92vw);
+    stroke-width: 2;
 
-  aspect-ratio: 320 / 290;
+    stroke-dasharray: 6 8;
 
-  margin: 4px auto;
+    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.2));
 
-}
+  }
 
-.heart-guide {
+  .star-node {
 
-  width: 100%;
+    position: absolute;
 
-  height: 100%;
+    left: var(--x);
 
-  fill: none;
+    top: var(--y);
 
-  stroke: rgba(255, 130, 185, 0.28);
+    transform: translate(-50%, -50%);
 
-  stroke-width: 2;
+    width: 46px;
 
-  stroke-dasharray: 6 8;
+    height: 46px;
 
-  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.2));
+    border-radius: 50%;
 
-}
+    border: 1px solid rgba(255, 214, 231, 0.45);
 
-.star-node {
+    background: rgba(20, 10, 22, 0.85);
 
-  position: absolute;
+    color: #ffd6e7;
 
-  left: var(--x);
+    font-size: 22px;
 
-  top: var(--y);
+    cursor: pointer;
 
-  transform: translate(-50%, -50%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 
-  width: 46px;
+    box-shadow: 0 0 14px rgba(255, 105, 180, 0.25);
 
-  height: 46px;
+  }
 
-  border-radius: 50%;
+  .star-node:hover {
 
-  border: 1px solid rgba(255, 214, 231, 0.45);
+    transform: translate(-50%, -50%) scale(1.12);
 
-  background: rgba(20, 10, 22, 0.85);
+  }
 
-  color: #ffd6e7;
+  .star-node.visited {
 
-  font-size: 22px;
+    background: rgba(255, 79, 145, 0.25);
 
-  cursor: pointer;
+    border-color: #ff8ec2;
 
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 0 18px rgba(255, 105, 180, 0.65);
 
-  box-shadow: 0 0 14px rgba(255, 105, 180, 0.25);
+  }
 
-}
+  .star-node.active {
 
-.star-node:hover {
+    transform: translate(-50%, -50%) scale(1.2);
 
-  transform: translate(-50%, -50%) scale(1.12);
+    background: #ff4f91;
 
-}
+    color: #fff;
 
-.star-node.visited {
+    box-shadow: 0 0 24px rgba(255, 105, 180, 0.95);
 
-  background: rgba(255, 79, 145, 0.25);
+  }
 
-  border-color: #ff8ec2;
+  .star-message-box {
 
-  box-shadow: 0 0 18px rgba(255, 105, 180, 0.65);
+    width: min(520px, 92vw);
 
-}
+    min-height: 92px;
 
-.star-node.active {
+    padding: 14px 18px;
 
-  transform: translate(-50%, -50%) scale(1.2);
+    border-radius: 18px;
 
-  background: #ff4f91;
+    background: rgba(255, 255, 255, 0.05);
 
-  color: #fff;
+    border: 1px solid rgba(255, 182, 213, 0.25);
 
-  box-shadow: 0 0 24px rgba(255, 105, 180, 0.95);
+    backdrop-filter: blur(6px);
 
-}
+  }
 
-.star-message-box {
+  .star-counter {
 
-  width: min(520px, 92vw);
+    display: inline-block;
 
-  min-height: 92px;
+    font-size: 0.85rem;
 
-  padding: 14px 18px;
+    color: #ff9bc9;
 
-  border-radius: 18px;
+    margin-bottom: 6px;
 
-  background: rgba(255, 255, 255, 0.05);
+  }
 
-  border: 1px solid rgba(255, 182, 213, 0.25);
+  .star-message-text {
 
-  backdrop-filter: blur(6px);
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
 
-}
+    line-height: 1.85;
 
-.star-counter {
+    color: #fff;
 
-  display: inline-block;
-
-  font-size: 0.85rem;
-
-  color: #ff9bc9;
-
-  margin-bottom: 6px;
-
-}
-
-.star-message-text {
-
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-
-  line-height: 1.85;
-
-  color: #fff;
-
-}
-  
-  
+  }
 </style>
 </head>
 <body>
-    
 <section class="page" id="intro">
 <div class="heart">♥</div>
 <h1>Something Special For You...</h1>
-    <p class="year-love-line" dir="rtl" lang="ar">وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ.</p>
-<p class=
-<br><br>
-
-        I have a little surprise for you...
-</p>
+<p class="year-love-line" dir="rtl" lang="ar">وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ.</p>
+<p>I have a little surprise for you...</p>
 <button onclick="startMessages()">Open My Heart ❤️</button>
 </section>
 <section class="page hidden" id="messages">
@@ -545,7 +552,6 @@ button:hover {
 <h1 id="messageTitle">A Little Message For You</h1>
 <p class="message" id="loveMessage"></p>
 <button id="nextButton" onclick="nextMessage()">Next ❤️</button>
-    
 </section>
 <section class="page hidden" id="starsPage">
 <h2 class="stars-title">Pick A Star For You ✨</h2>
@@ -569,232 +575,184 @@ button:hover {
 </div>
 <button type="button" class="next-btn" id="goFinalBtn" onclick="goToFinalPage()">Continue To Final 💗</button>
 </section>
-     
 <section class="page hidden" id="finalPage">
 <div class="flower-heart" id="flowerHeart"></div>
 <h1 class="final-text">Happy New Year Malak 🫂❤️</h1>
 <p class="subtitle">
 
-        You deserve all the happiness in the world.
+    You deserve all the happiness in the world.
 <br>
 
-        I hope this year brings us more beautiful memories. ❤️
+    I hope this year brings us more beautiful memories. ❤️
 </p>
 </section>
-    <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
 <button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
- 
 <script>
 
 const messages = [
 
-    "I don't need a perfect year. I just want a year full of beautiful moments with you. ❤️",
+  "I don't need a perfect year. I just want a year full of beautiful moments with you. ❤️",
 
-    "Your smile makes even my ordinary days feel special. Never stop smiling, Malak.",
+  "Your smile makes even my ordinary days feel special. Never stop smiling, Malak.",
 
-    "No matter what the new year brings, Having you with me is all i want.",
+  "No matter what the new year brings, Having you with me is all i want.",
 
-    "If I could make one wish for this year, it would be to see you happy every single day. 🫂",
+  "If I could make one wish for this year, it would be to see you happy every single day. 🫂",
 
-    "And finally... i hope we stay together for the rest of our life. ❤️"
+  "And finally... i hope we stay together for the rest of our life. ❤️"
 
 ];
 
 let currentMessage = 0;
 
+let petalsStarted = false;
+
 function startMessages() {
 
-    document.getElementById("intro").classList.add("hidden");
+  document.getElementById("intro").classList.add("hidden");
 
-    document.getElementById("messages").classList.remove("hidden");
+  document.getElementById("messages").classList.remove("hidden");
 
-    showMessage();
+  showMessage();
 
 }
 
 function showMessage() {
 
-    document.getElementById("loveMessage").textContent = messages[currentMessage];
+  document.getElementById("loveMessage").textContent = messages[currentMessage];
 
-    document.getElementById("messageTitle").textContent =
+  document.getElementById("messageTitle").textContent =
 
-        currentMessage === messages.length - 1
+    currentMessage === messages.length - 1
 
-            ? "One Last Thing..."
+      ? "One Last Thing..."
 
-            : "A Little Message For You";
+      : "A Little Message For You";
 
-    document.getElementById("nextButton").textContent =
+  document.getElementById("nextButton").textContent =
 
-        currentMessage === messages.length - 1
+    currentMessage === messages.length - 1
 
-            ? "Reveal Your Surprise 🌹"
+      ? "Reveal Your Surprise 🌹"
 
-            : "Next ❤️";
+      : "Next ❤️";
 
 }
 
 function nextMessage() {
 
-    currentMessage++;
+  currentMessage++;
 
-    if (currentMessage < messages.length) {
+  if (currentMessage < messages.length) {
 
-        showMessage();
+    showMessage();
 
-    } else {
+  } else {
 
-        showFinalPage();
+    showStarsPage();
 
-    }
-
-}
-
-function makeFlowerSVG() {
-
-    return `
-<svg viewBox="0 0 40 40" aria-hidden="true">
-<circle cx="20" cy="10" r="8" fill="#9b0029" />
-<circle cx="30" cy="20" r="8" fill="#b30030" />
-<circle cx="20" cy="30" r="8" fill="#850022" />
-<circle cx="10" cy="20" r="8" fill="#a8002d" />
-<circle cx="20" cy="20" r="6" fill="#f3b0bd" />
-</svg>
-
-    `;
+  }
 
 }
 
 function createFlowerHeart() {
 
-    const heart = document.getElementById("flowerHeart");
+  const heart = document.getElementById("flowerHeart");
 
-    heart.innerHTML = "";
+  heart.innerHTML = "";
 
-    const points = [];
+  const points = [];
 
-    for (let y = -1.2; y <= 1.2; y += 0.14) {
+  for (let y = -1.2; y <= 1.2; y += 0.14) {
 
-        for (let x = -1.3; x <= 1.3; x += 0.14) {
+    for (let x = -1.3; x <= 1.3; x += 0.14) {
 
-            const equation = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+      const equation = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
 
-            if (equation <= 0) {
+      if (equation <= 0) {
 
-                points.push({ x, y });
+        points.push({ x, y });
 
-            }
-
-        }
+      }
 
     }
 
-    points.sort(() => Math.random() - 0.5);
+  }
 
-    points.forEach((point, index) => {
+  points.sort(() => Math.random() - 0.5);
 
-        const flower = document.createElement("div");
+  points.forEach((point, index) => {
 
-        flower.className = "flower";
+    const flower = document.createElement("div");
 
-        flower.textContent = "💗";
+    flower.className = "flower";
 
-        flower.style.display = "flex";
+    flower.textContent = "💗";
 
-        flower.style.alignItems = "center";
+    flower.style.display = "flex";
 
-        flower.style.justifyContent = "center";
+    flower.style.alignItems = "center";
 
-        flower.style.fontSize = "clamp(15px, 3.8vw, 24px)";
+    flower.style.justifyContent = "center";
 
-        const left = ((point.x + 1.3) / 2.6) * 100;
+    flower.style.fontSize = "clamp(15px, 3.8vw, 24px)";
 
-        const top = ((1.2 - point.y) / 2.4) * 100;
+    const left = ((point.x + 1.3) / 2.6) * 100;
 
-        flower.style.left = left + "%";
+    const top = ((1.2 - point.y) / 2.4) * 100;
 
-        flower.style.top = top + "%";
+    flower.style.left = left + "%";
 
-        flower.style.animationDelay = (index * 0.012) + "s";
+    flower.style.top = top + "%";
 
-        heart.appendChild(flower);
+    flower.style.animationDelay = (index * 0.012) + "s";
 
-    });
+    heart.appendChild(flower);
 
-}
-
-function showFinalPage() {
-
-    document.getElementById("messages").classList.add("hidden");
-
-  showStarsPage();
+  });
 
 }
 
 function createFallingPetals() {
 
-    setInterval(() => {
+  if (petalsStarted) return;
 
-        const petal = document.createElement("div");
+  petalsStarted = true;
 
-        petal.className = "petal";
+  const symbols = ["💗", "♥"];
 
-        petal.textContent = "💗";
+  setInterval(() => {
 
-        petal.style.left = Math.random() * 100 + "vw";
+    const petal = document.createElement("div");
 
-        petal.style.fontSize = (12 + Math.random() * 15) + "px";
+    petal.className = "petal";
 
-        petal.style.animationDuration = (4 + Math.random() * 5) + "s";
+    petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
-        document.body.appendChild(petal);
+    petal.style.left = Math.random() * 100 + "vw";
 
-        setTimeout(() => {
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
 
-            petal.remove();
+    petal.style.animationDuration = (4 + Math.random() * 5) + "s";
 
-        }, 9000);
+    document.body.appendChild(petal);
 
-    }, 350);
+    setTimeout(() => {
 
+      petal.remove();
 
- 
+    }, 9000);
 
-    
-
-
-    setInterval(() => {
-
-        const petal = document.createElement("div");
-
-        petal.className = "petal";
-
-        petal.textContent = "♥";
-
-        petal.style.left = Math.random() * 100 + "vw";
-
-        petal.style.fontSize = (12 + Math.random() * 15) + "px";
-
-        petal.style.animationDuration = (4 + Math.random() * 5) + "s";
-
-        document.body.appendChild(petal);
-
-        setTimeout(() => {
-
-            petal.remove();
-
-        }, 9000);
-
-    }, 350);
+  }, 350);
 
 }
-const bgMusic = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
+
 function startMusic() {
 
-  const audio = document.getElementById('bgMusic');
+  const audio = document.getElementById("bgMusic");
 
-  const btn = document.getElementById('musicBtn');
+  const btn = document.getElementById("musicBtn");
 
   if (!audio) return;
 
@@ -804,17 +762,17 @@ function startMusic() {
 
   audio.play().then(() => {
 
-    if (btn) btn.textContent = '🔊';
+    if (btn) btn.textContent = "🔊";
 
-  }).catch((err) => console.error('Audio start error:', err));
+  }).catch((err) => console.error("Audio start error:", err));
 
 }
 
 function toggleMusic() {
 
-  const audio = document.getElementById('bgMusic');
+  const audio = document.getElementById("bgMusic");
 
-  const btn = document.getElementById('musicBtn');
+  const btn = document.getElementById("musicBtn");
 
   if (!audio) return;
 
@@ -826,57 +784,61 @@ function toggleMusic() {
 
     audio.pause();
 
-    if (btn) btn.textContent = '🔇';
+    if (btn) btn.textContent = "🔇";
 
   }
 
 }
- 
 
-    document.addEventListener('click', (e) => {
-  if (e.target && e.target.id !== 'musicBtn') {
+document.addEventListener("click", (e) => {
+
+  if (e.target && e.target.id !== "musicBtn") {
+
     startMusic();
+
   }
+
 }, { once: true });
-   const starMessages = [
 
-  'نَجْمَةُ الْقَلْبِ: أَنْتِ أَجْمَلُ بِدَايَةٍ لِكُلِّ عَامٍ.',
+const starMessages = [
 
-  'الْيَسَارُ الْعُلْوِيُّ: ضِحْكَتُكِ تَكْفِي لِتُغَيِّرَ يَوْمِي كُلَّهُ.',
+  "نَجْمَةُ الْقَلْبِ: أَنْتِ أَجْمَلُ بِدَايَةٍ لِكُلِّ عَامٍ.",
 
-  'الْيَمِينُ الْعُلْوِيُّ: حُضُورُكِ طُمَأْنِينَةٌ لَا تُشْبِهُ شَيْئًا.',
+  "الْيَسَارُ الْعُلْوِيُّ: ضِحْكَتُكِ تَكْفِي لِتُغَيِّرَ يَوْمِي كُلَّهُ.",
 
-  'جَنَاحُ الْقَلْبِ الْأَيْسَرُ: شُكْرًا لِكُلِّ تَفْصِيلٍ صَغِيرٍ بَيْنَنَا.',
+  "الْيَمِينُ الْعُلْوِيُّ: حُضُورُكِ طُمَأْنِينَةٌ لَا تُشْبِهُ شَيْئًا.",
 
-  'جَنَاحُ الْقَلْبِ الْأَيْمَنُ: مَعَكِ حَتَّى الْأَيَّامُ الْعَادِيَّةُ تَلْمَعُ.',
+  "جَنَاحُ الْقَلْبِ الْأَيْسَرُ: شُكْرًا لِكُلِّ تَفْصِيلٍ صَغِيرٍ بَيْنَنَا.",
 
-  'نَجْمَةُ الْحَنِينِ: وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ أَكْثَر.',
+  "جَنَاحُ الْقَلْبِ الْأَيْمَنُ: مَعَكِ حَتَّى الْأَيَّامُ الْعَادِيَّةُ تَلْمَعُ.",
 
-  'نَجْمَةُ الْوَفَاءِ: مَكَانُكِ ثَابِتٌ لَا يُنَافِسُهُ أَحَدٌ.',
+  "نَجْمَةُ الْحَنِينِ: وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ أَكْثَر.",
 
-  'قِمَّةُ الْقَلْبِ: وَفِي كُلِّ سَنَةٍ أَتَمَنَّاكِ مِنْ جَدِيدٍ.'
+  "نَجْمَةُ الْوَفَاءِ: مَكَانُكِ ثَابِتٌ لَا يُنَافِسُهُ أَحَدٌ.",
+
+  "قِمَّةُ الْقَلْبِ: وَفِي كُلِّ سَنَةٍ أَتَمَنَّاكِ مِنْ جَدِيدٍ."
 
 ];
 
 const openedStars = new Set();
 
-document.querySelectorAll('.star-node').forEach((btn) => {
+document.querySelectorAll(".star-node").forEach((btn) => {
 
-  btn.addEventListener('click', () => {
+  btn.addEventListener("click", () => {
 
     const idx = Number(btn.dataset.star);
 
-    document.querySelectorAll('.star-node').forEach((n) => n.classList.remove('active'));
+    document.querySelectorAll(".star-node").forEach((n) => n.classList.remove("active"));
 
-    btn.classList.add('active', 'visited');
+    btn.classList.add("active", "visited");
 
     openedStars.add(idx);
 
-    const textEl = document.getElementById('starMessageText');
+    const textEl = document.getElementById("starMessageText");
 
-    const counterEl = document.getElementById('starCounter');
+    const counterEl = document.getElementById("starCounter");
 
-    if (textEl) textEl.textContent = starMessages[idx] || '';
+    if (textEl) textEl.textContent = starMessages[idx] || "";
 
     if (counterEl) counterEl.textContent = `${openedStars.size} / ${starMessages.length} نُجُومٍ`;
 
@@ -886,31 +848,28 @@ document.querySelectorAll('.star-node').forEach((btn) => {
 
 function showStarsPage() {
 
-  document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+  document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
 
-  const starsPage = document.getElementById('starsPage');
+  const starsPage = document.getElementById("starsPage");
 
-  if (starsPage) starsPage.classList.remove('hidden');
+  if (starsPage) starsPage.classList.remove("hidden");
 
 }
 
 function goToFinalPage() {
 
-  document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+  document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
 
-  const finalPage = document.getElementById('finalPage');
+  const finalPage = document.getElementById("finalPage");
 
-  if (finalPage) finalPage.classList.remove('hidden');
-if (typeof createFlowerHeart === "function") createFlowerHeart();
+  if (finalPage) finalPage.classList.remove("hidden");
 
-  if (typeof createFallingPetals === "function") createFallingPetals();
- 
+  createFlowerHeart();
+
+  createFallingPetals();
+
 }
-
-    
 </script>
-
-
 </body>
 </html>
  
