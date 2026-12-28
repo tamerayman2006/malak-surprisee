@@ -6,18 +6,25 @@
 <title>For Malak ❤️</title>
 <style>
     .year-love-line {
-  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
-        line-height:1.9;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+        line-height:1.85;
   letter-spacing: 0.2px;
-        margin : 12x auto 16px;
+        margin : 14x auto 22px;
         max-width:90%;
         color: #ffd6e7;
   text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
+    width : fit-content;
+        white-space :nowrap;
 }
     #intro .year-love-line +p,
     #intro p{
-        margin-top : 8px;
+        margin-top : 18px;
+        margin-bottom: 24px;
     }
+    #intro button,
+    #intro .btn,
+    #intro a[class*="btn"]{
+        margin-top:14px;}
     #musicBtn {
 
   position: fixed;
@@ -309,21 +316,50 @@ button:hover {
 
 }
 @media (max-width: 600px) {
+
   .year-love-line {
-    font-size: 1.3rem !important;
-    line-height: 2.15 !important;
-    margin: 18px auto 22px !important;
+
+    font-size: clamp(1.35rem, 5.4vw, 1.85rem) !important;
+
+    line-height: 1.95 !important;
+
+    margin: 14px auto 22px !important;
+
+    max-width: 96% !important;
+
+    white-space: nowrap !important;
+
+  }
+
+  #intro p {
+
+    margin-top: 16px !important;
+
+    margin-bottom: 24px !important;
+
+  }
+
+  #intro button,
+
+  #intro .btn,
+
+  #intro a[class*="btn"] {
+
+    margin-top: 16px !important;
+
   }
 
   #musicBtn {
+
     top: max(14px, env(safe-area-inset-top)) !important;
+
     right: max(14px, env(safe-area-inset-right)) !important;
-  }
-}
-  }
 
   }
-}    
+
+}
+ 
+  
 </style>
 </head>
 <body>
