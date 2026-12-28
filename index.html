@@ -727,11 +727,7 @@ function showFinalPage() {
 
     document.getElementById("messages").classList.add("hidden");
 
-    document.getElementById("finalPage").classList.remove("hidden");
-
-    createFlowerHeart();
-
-    createFallingPetals();
+  showStarsPage();
 
 }
 
@@ -905,7 +901,10 @@ function goToFinalPage() {
   const finalPage = document.getElementById('finalPage');
 
   if (finalPage) finalPage.classList.remove('hidden');
+if (typeof createFlowerHeart === "function") createFlowerHeart();
 
+  if (typeof createFallingPetals === "function") createFallingPetals();
+ 
 }
 
     
