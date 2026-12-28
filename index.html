@@ -6,10 +6,18 @@
 <title>For Malak ❤️</title>
 <style>
     .year-love-line {
-  font-size: clamp(1.2rem, 3vw, 2rem);
-  letter-spacing: 0.4px;
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+        line-height:1.9;
+  letter-spacing: 0.2px;
+        margin : 12x auto 16px;
+        max-width:90%;
+        color: #ffd6e7;
   text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
 }
+    #intro .year-love-line +p,
+    #intro p{
+        margin-top : 8px;
+    }
     #musicBtn {
 
   position: fixed;
@@ -300,6 +308,18 @@ button:hover {
     }
 
 }
+@media (max-width: 600px) {
+  .year-love-line {
+    font-size: 1.25rem;
+    line-height: 2.05;
+    margin: 14px auto 18px;
+  }
+
+  #musicBtn {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+}    
 </style>
 </head>
 <body>
