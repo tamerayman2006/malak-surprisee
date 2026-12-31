@@ -4,867 +4,712 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Malak ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
 <style>
-
-  .year-love-line {
-
-    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
-
-    line-height: 1.85;
-
-    letter-spacing: 0.2px;
-
-    margin: 14px auto 22px;
-
-    max-width: 90%;
-
-    color: #ffd6e7;
-
-    text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
-
-    width: fit-content;
-
-    white-space: nowrap;
-
-  }
-
-  #intro .year-love-line + p,
-
-  #intro p {
-
-    margin-top: 18px;
-
-    margin-bottom: 24px;
-
-  }
-
-  #intro button,
-
-  #intro .btn,
-
-  #intro a[class*="btn"] {
-
-    margin-top: 14px;
-
-  }
-
-  #musicBtn {
-
-    position: fixed;
-
-    top: 16px;
-
-    right: 16px;
-
-    z-index: 9999;
-
-    background: rgba(0, 0, 0, 0.65);
-
-    color: #fff;
-
-    border: 1px solid rgba(255, 255, 255, 0.25);
-
-    border-radius: 999px;
-
-    padding: 8px 12px;
-
-    font-size: 18px;
-
-    cursor: pointer;
-
-  }
-
-  * {
-
-    margin: 0;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
-  }
-
-  body {
-
-    background: #080204;
-
-    color: white;
-
-    font-family: Georgia, serif;
-
-    overflow-x: hidden;
-
-  }
-
-  .page {
-
-    min-height: 100vh;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    padding: 25px;
-
-  }
-
-  .hidden {
-
-    display: none !important;
-
-  }
-
-  h1 {
-
-    color: #e9a0aa;
-
-    font-size: clamp(28px, 6vw, 42px);
-
-    margin-bottom: 25px;
-
-  }
-
-  .message {
-
-    max-width: 500px;
-
-    line-height: 1.9;
-
-    color: #f1d7dc;
-
-    font-size: 19px;
-
-    margin-bottom: 30px;
-
-  }
-
-  button {
-
-    padding: 14px 30px;
-
-    background: #680019;
-
-    color: white;
-
-    border: 1px solid #a52b45;
-
-    border-radius: 30px;
-
-    font-size: 16px;
-
-    cursor: pointer;
-
-    transition: .3s;
-
-  }
-
-  button:hover {
-
-    background: #a00032;
-
-    box-shadow: 0 0 25px #9c002e;
-
-    transform: scale(1.05);
-
-  }
-
-  /* Intro Heart */
-
-  .heart {
-
-    font-size: 35px;
-
-    color: #b00035;
-
-    animation: beat 1.2s infinite;
-
-    margin-bottom: 25px;
-
-  }
-
-  @keyframes beat {
-
-    50% {
-
-      transform: scale(1.25);
-
-    }
-
-  }
-
-  /* Flower Heart */
-
-  .flower-heart {
-
-    position: relative;
-
-    width: min(94vw, 520px);
-
-    aspect-ratio: 1 / 1;
-
-    margin: 0 auto 20px;
-
-  }
-
-  .flower {
-
-    position: absolute;
-
-    width: clamp(17px, 4.2vw, 28px);
-
-    aspect-ratio: 1;
-
-    transform: translate(-50%, -50%) scale(0);
-
-    opacity: 0;
-
-    animation: grow 1s cubic-bezier(.2,.8,.3,1) forwards;
-
-    filter: drop-shadow(0 0 5px #71001d);
-
-  }
-
-  @keyframes grow {
-
-    0% {
-
-      transform: translate(-50%, -50%) scale(0) rotate(-30deg);
-
-      opacity: 0;
-
-    }
-
-    70% {
-
-      transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
-
-      opacity: 1;
-
-    }
-
-    100% {
-
-      transform: translate(-50%, -50%) scale(1) rotate(0);
-
-      opacity: 1;
-
-    }
-
-  }
-
-  /* Final Message */
-
-  .final-text {
-
-    font-size: clamp(26px, 6vw, 43px);
-
-    color: #f3b0bd;
-
-    text-shadow: 0 0 20px #a00030;
-
-    opacity: 0;
-
-    animation: showText 2s ease 3s forwards;
-
-  }
-
-  .subtitle {
-
-    color: #e6c0c8;
-
-    margin-top: 18px;
-
-    line-height: 1.8;
-
-    opacity: 0;
-
-    animation: showText 2s ease 4s forwards;
-
-  }
-
-  @keyframes showText {
-
-    to {
-
-      opacity: 1;
-
-    }
-
-  }
-
-  /* Falling Petals */
-
-  .petal {
-
-    position: fixed;
-
-    top: -20px;
-
-    color: #9b1236;
-
-    animation: fall linear forwards;
-
-    pointer-events: none;
-
-    z-index: 5;
-
-  }
-
-  @keyframes fall {
-
-    to {
-
-      transform: translateY(110vh) rotate(500deg);
-
-      opacity: 0;
-
-    }
-
-  }
-
-  @media (max-width: 600px) {
-
-    .year-love-line {
-
-      font-size: clamp(1.35rem, 5.4vw, 1.85rem) !important;
-
-      line-height: 1.95 !important;
-
-      margin: 14px auto 22px !important;
-
-      max-width: 96% !important;
-
-      white-space: nowrap !important;
-
-    }
-
-    #intro p {
-
-      margin-top: 16px !important;
-
-      margin-bottom: 24px !important;
-
-    }
-
-    #intro button,
-
-    #intro .btn,
-
-    #intro a[class*="btn"] {
-
-      margin-top: 16px !important;
-
-    }
-
-    #musicBtn {
-
-      top: max(14px, env(safe-area-inset-top)) !important;
-
-      right: max(14px, env(safe-area-inset-right)) !important;
-
-    }
-
-  }
-
-  #starsPage {
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 14px;
-
-    padding: 28px 16px 40px;
-
-    text-align: center;
-
-  }
-
-  .stars-title {
-
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-
-    color: #ffd6e7;
-
-    text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
-
-  }
-
-  .stars-subtitle {
-
-    font-size: 1rem;
-.
-    color: rgba(255, 255, 255, 0.8);
-
-  }
-
-  .star-heart-stage {
-
-    position: relative;
-
-    width: min(360px, 92vw);
-
-    aspect-ratio: 320 / 290;
-
-    margin: 4px auto;
-
-  }
-
-  .heart-guide {
-
-    width: 100%;
-
-    height: 100%;
-
-    fill: none;
-
-    stroke: rgba(255, 130, 185, 0.28);
-
-    stroke-width: 2;
-
-    stroke-dasharray: 6 8;
-
-    filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.2));
-
-  }
-
-  .star-node {
-
-    position: absolute;
-
-    left: var(--x);
-
-    top: var(--y);
-
-    transform: translate(-50%, -50%);
-
-    width: 46px;
-
-    height: 46px;
-
-    border-radius: 50%;
-
-    border: 1px solid rgba(255, 214, 231, 0.45);
-
-    background: rgba(20, 10, 22, 0.85);
-
-    color: #ffd6e7;
-
-    font-size: 22px;
-
-    cursor: pointer;
-
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-
-    box-shadow: 0 0 14px rgba(255, 105, 180, 0.25);
-
-  }
-
-  .star-node:hover {
-
-    transform: translate(-50%, -50%) scale(1.12);
-
-  }
-
-  .star-node.visited {
-
-    background: rgba(255, 79, 145, 0.25);
-
-    border-color: #ff8ec2;
-
-    box-shadow: 0 0 18px rgba(255, 105, 180, 0.65);
-
-  }
-
-  .star-node.active {
-
-    transform: translate(-50%, -50%) scale(1.2);
-
-    background: #ff4f91;
-
-    color: #fff;
-
-    box-shadow: 0 0 24px rgba(255, 105, 180, 0.95);
-
-  }
-
-  .star-message-box {
-
-    width: min(520px, 92vw);
-
-    min-height: 92px;
-
-    padding: 14px 18px;
-
-    border-radius: 18px;
-
-    background: rgba(255, 255, 255, 0.05);
-
-    border: 1px solid rgba(255, 182, 213, 0.25);
-
-    backdrop-filter: blur(6px);
-
-  }
-
-  .star-counter {
-
-    display: inline-block;
-
-    font-size: 0.85rem;
-
-    color: #ff9bc9;
-
-    margin-bottom: 6px;
-
-  }
-
-  .star-message-text {
-
-    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-
-    line-height: 1.85;
-
-    color: #fff;
-
-  }
+ .year-love-line {
+   font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+   line-height: 1.9;
+   letter-spacing: 0.2px;
+   margin: 14px auto 22px;
+   max-width: 90%;
+   color: #ffd6e7;
+   text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
+   width: fit-content;
+   white-space: nowrap;
+ }
+
+ #intro .year-love-line + p,
+ #intro p {
+   margin-top: 18px;
+   margin-bottom: 24px;
+ }
+
+ #intro button,
+ #intro .btn,
+ #intro a[class*="btn"] {
+   margin-top: 14px;
+ }
+
+ #musicBtn {
+   position: fixed;
+   top: 16px;
+   right: 16px;
+   z-index: 9999;
+   background: rgba(0, 0, 0, 0.65);
+   color: #fff;
+   border: 1px solid rgba(255, 255, 255, 0.25);
+   border-radius: 999px;
+   padding: 8px 12px;
+   font-size: 18px;
+   cursor: pointer;
+ }
+
+ * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+ }
+
+ body {
+   background: #080204;
+   color: white;
+   font-family: Georgia, serif;
+   overflow-x: hidden;
+ }
+
+ .page {
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+   padding: 25px;
+   position: relative;
+   z-index: 2;
+ }
+
+ .hidden {
+   display: none !important;
+ }
+
+ h1 {
+   color: #e9a0aa;
+   font-size: clamp(28px, 6vw, 42px);
+   margin-bottom: 25px;
+ }
+
+ .message {
+   max-width: 500px;
+   line-height: 1.9;
+   color: #f1d7dc;
+   font-size: 19px;
+   margin-bottom: 30px;
+ }
+
+ button,
+ .spotify-link-btn {
+   padding: 14px 30px;
+   background: #680019;
+   color: white;
+   border: 1px solid #a52b45;
+   border-radius: 30px;
+   font-size: 16px;
+   cursor: pointer;
+   transition: .3s;
+   text-decoration: none;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+ }
+
+ button:hover,
+ .spotify-link-btn:hover {
+   background: #a00032;
+   box-shadow: 0 0 25px #9c002e;
+   transform: scale(1.05);
+ }
+
+ .next-btn {
+   margin-top: 12px;
+ }
+
+ /* Intro Heart */
+ .heart {
+   font-size: 35px;
+   color: #b00035;
+   animation: beat 1.2s infinite;
+   margin-bottom: 25px;
+ }
+
+ @keyframes beat {
+   50% {
+     transform: scale(1.25);
+   }
+ }
+
+ /* Flower Heart */
+ .flower-heart {
+   position: relative;
+   width: min(94vw, 520px);
+   aspect-ratio: 1 / 1;
+   margin: 0 auto 20px;
+ }
+
+ .flower {
+   position: absolute;
+   width: clamp(17px, 4.2vw, 28px);
+   aspect-ratio: 1;
+   transform: translate(-50%, -50%) scale(0);
+   opacity: 0;
+   animation: grow 1s cubic-bezier(.2,.8,.3,1) forwards;
+   filter: drop-shadow(0 0 5px #71001d);
+ }
+
+ @keyframes grow {
+   0% {
+     transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+     opacity: 0;
+   }
+   70% {
+     transform: translate(-50%, -50%) scale(1.2) rotate(8deg);
+     opacity: 1;
+   }
+   100% {
+     transform: translate(-50%, -50%) scale(1) rotate(0);
+     opacity: 1;
+   }
+ }
+
+ /* Final Message */
+ .final-text {
+   font-size: clamp(26px, 6vw, 43px);
+   color: #f3b0bd;
+   text-shadow: 0 0 20px #a00030;
+   opacity: 0;
+   animation: showText 2s ease 1.5s forwards;
+ }
+
+ .subtitle {
+   color: #e6c0c8;
+   margin-top: 18px;
+   margin-bottom: 22px;
+   line-height: 1.8;
+   opacity: 0;
+   animation: showText 2s ease 2.3s forwards;
+ }
+
+ @keyframes showText {
+   to {
+     opacity: 1;
+   }
+ }
+
+ /* Falling Petals */
+ .petal {
+   position: fixed;
+   top: -30px;
+   color: #ff6fa5;
+   animation: fall linear forwards;
+   pointer-events: none;
+   z-index: 6;
+   filter: drop-shadow(0 0 8px rgba(255, 79, 145, 0.45));
+ }
+
+ @keyframes fall {
+   to {
+     transform: translateY(112vh) rotate(540deg);
+     opacity: 0.15;
+   }
+ }
+
+ /* Stars Page */
+ #starsPage {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 14px;
+   padding: 28px 16px 40px;
+   text-align: center;
+ }
+
+ .stars-title {
+   font-size: clamp(1.5rem, 3vw, 2.2rem);
+   color: #ffd6e7;
+   text-shadow: 0 0 18px rgba(255, 105, 180, 0.35);
+ }
+
+ .stars-subtitle {
+   font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+   line-height: 1.8;
+   color: rgba(255, 255, 255, 0.85);
+ }
+
+ .star-heart-stage {
+   position: relative;
+   width: min(360px, 92vw);
+   aspect-ratio: 320 / 290;
+   margin: 4px auto;
+ }
+
+ .heart-guide {
+   width: 100%;
+   height: 100%;
+   fill: none;
+   stroke: rgba(255, 130, 185, 0.28);
+   stroke-width: 2;
+   stroke-dasharray: 6 8;
+   filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.2));
+ }
+
+ .star-node {
+   position: absolute;
+   left: var(--x);
+   top: var(--y);
+   transform: translate(-50%, -50%);
+   width: 46px;
+   height: 46px;
+   border-radius: 50%;
+   border: 1px solid rgba(255, 214, 231, 0.45);
+   background: rgba(20, 10, 22, 0.85);
+   color: #ffd6e7;
+   font-size: 22px;
+   cursor: pointer;
+   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+   box-shadow: 0 0 14px rgba(255, 105, 180, 0.25);
+ }
+
+ .star-node:hover {
+   transform: translate(-50%, -50%) scale(1.12);
+ }
+
+ .star-node.visited {
+   background: rgba(255, 79, 145, 0.25);
+   border-color: #ff8ec2;
+   box-shadow: 0 0 18px rgba(255, 105, 180, 0.65);
+ }
+
+ .star-node.active {
+   transform: translate(-50%, -50%) scale(1.2);
+   background: #ff4f91;
+   color: #fff;
+   box-shadow: 0 0 24px rgba(255, 105, 180, 0.95);
+ }
+
+ .star-message-box {
+   width: min(520px, 92vw);
+   min-height: 92px;
+   padding: 14px 18px;
+   border-radius: 18px;
+   background: rgba(255, 255, 255, 0.05);
+   border: 1px solid rgba(255, 182, 213, 0.25);
+   backdrop-filter: blur(6px);
+ }
+
+ .star-counter {
+   display: inline-block;
+   font-size: 1rem;
+   color: #ff9bc9;
+   margin-bottom: 6px;
+ }
+
+ .star-message-text {
+   font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+   line-height: 2;
+   color: #fff;
+ }
+
+ /* Final QR Page */
+ #qrPage {
+   background: radial-gradient(circle at 50% 25%, rgba(160, 0, 50, 0.26), rgba(8, 2, 4, 0.96) 72%);
+   gap: 18px;
+   padding: 40px 18px 56px;
+ }
+
+ .qr-card {
+   width: min(460px, 94vw);
+   padding: 28px 22px 26px;
+   border-radius: 28px;
+   background: rgba(255, 255, 255, 0.05);
+   border: 1px solid rgba(255, 166, 206, 0.32);
+   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 79, 145, 0.18);
+   backdrop-filter: blur(12px);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 18px;
+ }
+
+ .qr-badge {
+   font-size: 0.9rem;
+   letter-spacing: 0.4px;
+   color: #ffb8d6;
+   background: rgba(255, 79, 145, 0.14);
+   border: 1px solid rgba(255, 155, 201, 0.3);
+   padding: 6px 14px;
+   border-radius: 999px;
+ }
+
+ .qr-title {
+   margin: 0;
+   font-size: clamp(1.5rem, 4vw, 2.1rem);
+   color: #ffd6e7;
+ }
+
+ .qr-frame {
+   padding: 16px;
+   border-radius: 22px;
+   background: #fff;
+   box-shadow: 0 0 28px rgba(255, 120, 175, 0.45);
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 242px;
+   min-height: 242px;
+ }
+
+ #qrCanvas {
+   width: 210px !important;
+   height: 210px !important;
+   display: block;
+ }
+
+ .qr-love-caption {
+   direction: rtl;
+   unicode-bidi: plaintext;
+   font-size: clamp(1.2rem, 3.4vw, 1.55rem);
+   line-height: 2;
+   color: #ffe3ef;
+   text-shadow: 0 0 16px rgba(255, 105, 180, 0.45);
+   padding: 6px 8px;
+ }
+
+ .qr-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+   justify-content: center;
+   margin-top: 4px;
+ }
+
+ .secondary-btn {
+   background: rgba(255, 255, 255, 0.08);
+   border-color: rgba(255, 214, 231, 0.35);
+ }
+
+ @media (max-width: 600px) {
+   .year-love-line {
+     font-size: clamp(1.55rem, 6vw, 2.1rem) !important;
+     line-height: 2 !important;
+     margin: 14px auto 22px !important;
+     max-width: 96% !important;
+     white-space: nowrap !important;
+   }
+
+   #intro p {
+     margin-top: 16px !important;
+     margin-bottom: 24px !important;
+   }
+
+   #intro button,
+   #intro .btn,
+   #intro a[class*="btn"] {
+     margin-top: 16px !important;
+   }
+
+   #musicBtn {
+     top: max(14px, env(safe-area-inset-top)) !important;
+     right: max(14px, env(safe-area-inset-right)) !important;
+   }
+
+   .qr-frame {
+     min-width: 212px;
+     min-height: 212px;
+     padding: 12px;
+   }
+
+   #qrCanvas {
+     width: 188px !important;
+     height: 188px !important;
+   }
+ }
 </style>
 </head>
 <body>
+
 <section class="page" id="intro">
-<div class="heart">♥</div>
-<h1>Something Special For You...</h1>
-<p class="year-love-line" dir="rtl" lang="ar">وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ.</p>
-<p>I have a little surprise for you...</p>
-<button onclick="startMessages()">Open My Heart ❤️</button>
+ <div class="heart">♥</div>
+ <h1>Something Special For You...</h1>
+ <p class="year-love-line" dir="rtl" lang="ar">وَبَيْنَ عَامٍ وَعَامٍ أُحِبُّكِ.</p>
+ <p>I have a little surprise for you...</p>
+ <button type="button" onclick="startMessages()">Open My Heart ❤️</button>
 </section>
+
 <section class="page hidden" id="messages">
-<div class="heart">♥</div>
-<h1 id="messageTitle">A Little Message For You</h1>
-<p class="message" id="loveMessage"></p>
-<button id="nextButton" onclick="nextMessage()">Next ❤️</button>
+ <div class="heart">♥</div>
+ <h1 id="messageTitle">A Little Message For You</h1>
+ <p class="message" id="loveMessage"></p>
+ <button type="button" id="nextButton" onclick="nextMessage()">Next ❤️</button>
 </section>
+
 <section class="page hidden" id="starsPage">
-<h2 class="stars-title">Pick A Star For You ✨</h2>
-<p class="stars-subtitle" dir="rtl" lang="ar">اضغطي علي النجوم</p>
-<div class="star-heart-stage" aria-label="Heart outline made of 8 stars">
-<svg class="heart-guide" viewBox="0 0 320 290" aria-hidden="true">
-<path d="M160 264 C160 264 32 178 32 94 C32 50 66 22 104 22 C132 22 150 38 160 58 C170 38 188 22 216 22 C254 22 288 50 288 94 C288 178 160 264 160 264 Z" />
-</svg>
-<button type="button" class="star-node" style="--x: 50%; --y: 19%;" data-star="0" aria-label="Star 1">✦</button>
-<button type="button" class="star-node" style="--x: 25%; --y: 13%;" data-star="1" aria-label="Star 2">✦</button>
-<button type="button" class="star-node" style="--x: 75%; --y: 13%;" data-star="2" aria-label="Star 3">✦</button>
-<button type="button" class="star-node" style="--x: 11%; --y: 37%;" data-star="3" aria-label="Star 4">✦</button>
-<button type="button" class="star-node" style="--x: 89%; --y: 37%;" data-star="4" aria-label="Star 5">✦</button>
-<button type="button" class="star-node" style="--x: 25%; --y: 66%;" data-star="5" aria-label="Star 6">✦</button>
-<button type="button" class="star-node" style="--x: 75%; --y: 66%;" data-star="6" aria-label="Star 7">✦</button>
-<button type="button" class="star-node" style="--x: 50%; --y: 91%;" data-star="7" aria-label="Star 8">✦</button>
-</div>
-<div class="star-message-box" id="starMessageBox" dir="rtl" lang="ar">
-<span class="star-counter" id="starCounter">0 / 8 نُجُومٍ</span>
-<p class="star-message-text" id="starMessageText">اختاري نجمه يكوكي وشوفي المسدج.</p>
-</div>
-<button type="button" class="next-btn" id="goFinalBtn" onclick="goToFinalPage()">Continue To Final 💗</button>
+ <h2 class="stars-title">Pick A Star For You ✨</h2>
+ <p class="stars-subtitle" dir="rtl" lang="ar">اضْغَطِي عَلَى كُلِّ نَجْمَةٍ لِتَقْرَأِي رِسَالَتَهَا</p>
+ <div class="star-heart-stage" aria-label="Heart outline made of 8 stars">
+   <svg class="heart-guide" viewBox="0 0 320 290" aria-hidden="true">
+     <path d="M160 264 C160 264 32 178 32 94 C32 50 66 22 104 22 C132 22 150 38 160 58 C170 38 188 22 216 22 C254 22 288 50 288 94 C288 178 160 264 160 264 Z" />
+   </svg>
+   <button type="button" class="star-node" style="--x: 50%; --y: 19%;" data-star="0" aria-label="Star 1">✦</button>
+   <button type="button" class="star-node" style="--x: 25%; --y: 13%;" data-star="1" aria-label="Star 2">✦</button>
+   <button type="button" class="star-node" style="--x: 75%; --y: 13%;" data-star="2" aria-label="Star 3">✦</button>
+   <button type="button" class="star-node" style="--x: 11%; --y: 37%;" data-star="3" aria-label="Star 4">✦</button>
+   <button type="button" class="star-node" style="--x: 89%; --y: 37%;" data-star="4" aria-label="Star 5">✦</button>
+   <button type="button" class="star-node" style="--x: 25%; --y: 66%;" data-star="5" aria-label="Star 6">✦</button>
+   <button type="button" class="star-node" style="--x: 75%; --y: 66%;" data-star="6" aria-label="Star 7">✦</button>
+   <button type="button" class="star-node" style="--x: 50%; --y: 91%;" data-star="7" aria-label="Star 8">✦</button>
+ </div>
+ <div class="star-message-box" id="starMessageBox" dir="rtl" lang="ar">
+   <span class="star-counter" id="starCounter">0 / 8 نُجُومٍ</span>
+   <p class="star-message-text" id="starMessageText">اختاري نجمه ي كوكي وشوفي المسدج 😘.</p>
+ </div>
+ <button type="button" class="next-btn" id="goFinalBtn" onclick="goToFinalPage()">Continue To Final 💗</button>
 </section>
+
 <section class="page hidden" id="finalPage">
-<div class="flower-heart" id="flowerHeart"></div>
-<h1 class="final-text">Happy New Year Malak 🫂❤️</h1>
-<p class="subtitle">
-
-    You deserve all the happiness in the world.
-<br>
-
-    I hope this year brings us more beautiful memories. ❤️
-</p>
+ <div class="flower-heart" id="flowerHeart"></div>
+ <h1 class="final-text">Happy New Year Malak 🫂❤️</h1>
+ <p class="subtitle">
+   You deserve all the happiness in the world.
+   <br>
+   I hope this year brings us more beautiful memories. ❤️
+ </p>
+ <button type="button" class="next-btn" id="goQrBtn" onclick="goToQrPage()">One Last Gift 🎧</button>
 </section>
+
+<section class="page hidden" id="qrPage">
+ <div class="qr-card">
+   <span class="qr-badge">SCAN FOR OUR SONG</span>
+   <h2 class="qr-title">For You, Malak ✨</h2>
+   <div class="qr-frame" aria-label="Spotify track QR code">
+     <canvas id="qrCanvas" width="210" height="210"></canvas>
+     <img id="qrFallbackImg" alt="Spotify QR Code" style="display:none; width:210px; height:210px;">
+   </div>
+   <p class="qr-love-caption" dir="rtl" lang="ar">احبك في ختام ديسمبر ٫ واحبك في بدايه يناير ٫واحبك حتي نهايه العمر ❤️🫂</p>
+   <div class="qr-actions">
+     <a class="spotify-link-btn" id="spotifyDirectLink" href="https://open.spotify.com/track/3x37ks40XCDj8r4FSevyUy?si=PkHpq4ZqSdismpUQdFNOHA&utm_source=copy-link" target="_blank" rel="noopener noreferrer">
+       Open On Spotify 🎶
+     </a>
+     <button type="button" class="secondary-btn" onclick="goToFinalPage()">Back 💗</button>
+   </div>
+ </div>
+</section>
+
 <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
 <button id="musicBtn" type="button" onclick="toggleMusic()">🔊</button>
+
 <script>
+const SPOTIFY_TRACK_URL = "https://open.spotify.com/track/3x37ks40XCDj8r4FSevyUy?si=PkHpq4ZqSdismpUQdFNOHA&utm_source=copy-link";
 
 const messages = [
-
-  "I don't need a perfect year. I just want a year full of beautiful moments with you. ❤️",
-
-  "Your smile makes even my ordinary days feel special. Never stop smiling, Malak.",
-
-  "No matter what the new year brings, Having you with me is all i want.",
-
-  "If I could make one wish for this year, it would be to see you happy every single day. 🫂",
-
-  "And finally... i hope we stay together for the rest of our life. ❤️"
-
+ "I don't need a perfect year. I just want a year full of beautiful moments with you. ❤️",
+ "Your smile makes even my ordinary days feel special. Never stop smiling, Malak.",
+ "No matter what the new year brings, Having you with me is all i want.",
+ "If I could make one wish for this year, it would be to see you happy every single day. 🫂",
+ "And finally... i hope we stay together for the rest of our life. ❤️"
 ];
 
 let currentMessage = 0;
-
 let petalsStarted = false;
+let qrRendered = false;
 
 function startMessages() {
-
-  document.getElementById("intro").classList.add("hidden");
-
-  document.getElementById("messages").classList.remove("hidden");
-
-  showMessage();
-
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("messages").classList.remove("hidden");
+ showMessage();
 }
 
 function showMessage() {
-
-  document.getElementById("loveMessage").textContent = messages[currentMessage];
-
-  document.getElementById("messageTitle").textContent =
-
-    currentMessage === messages.length - 1
-
-      ? "One Last Thing..."
-
-      : "A Little Message For You";
-
-  document.getElementById("nextButton").textContent =
-
-    currentMessage === messages.length - 1
-
-      ? "Reveal Your Surprise 🌹"
-
-      : "Next ❤️";
-
+ document.getElementById("loveMessage").textContent = messages[currentMessage];
+ document.getElementById("messageTitle").textContent =
+   currentMessage === messages.length - 1
+     ? "One Last Thing..."
+     : "A Little Message For You";
+ document.getElementById("nextButton").textContent =
+   currentMessage === messages.length - 1
+     ? "Reveal Your Surprise 🌹"
+     : "Next ❤️";
 }
 
 function nextMessage() {
-
-  currentMessage++;
-
-  if (currentMessage < messages.length) {
-
-    showMessage();
-
-  } else {
-
-    showStarsPage();
-
-  }
-
+ currentMessage++;
+ if (currentMessage < messages.length) {
+   showMessage();
+ } else {
+   showStarsPage();
+ }
 }
 
 function createFlowerHeart() {
+ const heart = document.getElementById("flowerHeart");
+ heart.innerHTML = "";
+ const points = [];
 
-  const heart = document.getElementById("flowerHeart");
+ for (let y = -1.2; y <= 1.2; y += 0.14) {
+   for (let x = -1.3; x <= 1.3; x += 0.14) {
+     const equation = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+     if (equation <= 0) {
+       points.push({ x, y });
+     }
+   }
+ }
 
-  heart.innerHTML = "";
+ points.sort(() => Math.random() - 0.5);
 
-  const points = [];
+ points.forEach((point, index) => {
+   const flower = document.createElement("div");
+   flower.className = "flower";
+   flower.textContent = "💗";
+   flower.style.display = "flex";
+   flower.style.alignItems = "center";
+   flower.style.justifyContent = "center";
+   flower.style.fontSize = "clamp(15px, 3.8vw, 24px)";
 
-  for (let y = -1.2; y <= 1.2; y += 0.14) {
+   const left = ((point.x + 1.3) / 2.6) * 100;
+   const top = ((1.2 - point.y) / 2.4) * 100;
+   flower.style.left = left + "%";
+   flower.style.top = top + "%";
+   flower.style.animationDelay = (index * 0.012) + "s";
 
-    for (let x = -1.3; x <= 1.3; x += 0.14) {
+   heart.appendChild(flower);
+ });
+}
 
-      const equation = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+function spawnPetalBatch(count, minDuration, maxDuration) {
+ const symbols = ["🌸", "🌹", "💗", "♥", "🩷"];
+ for (let i = 0; i < count; i++) {
+   setTimeout(() => {
+     const petal = document.createElement("div");
+     petal.className = "petal";
+     petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+     petal.style.left = Math.random() * 100 + "vw";
+     petal.style.fontSize = (15 + Math.random() * 18) + "px";
+     petal.style.animationDuration = (minDuration + Math.random() * (maxDuration - minDuration)) + "s";
+     document.body.appendChild(petal);
 
-      if (equation <= 0) {
-
-        points.push({ x, y });
-
-      }
-
-    }
-
-  }
-
-  points.sort(() => Math.random() - 0.5);
-
-  points.forEach((point, index) => {
-
-    const flower = document.createElement("div");
-
-    flower.className = "flower";
-
-    flower.textContent = "💗";
-
-    flower.style.display = "flex";
-
-    flower.style.alignItems = "center";
-
-    flower.style.justifyContent = "center";
-
-    flower.style.fontSize = "clamp(15px, 3.8vw, 24px)";
-
-    const left = ((point.x + 1.3) / 2.6) * 100;
-
-    const top = ((1.2 - point.y) / 2.4) * 100;
-
-    flower.style.left = left + "%";
-
-    flower.style.top = top + "%";
-
-    flower.style.animationDelay = (index * 0.012) + "s";
-
-    heart.appendChild(flower);
-
-  });
-
+     setTimeout(() => {
+       petal.remove();
+     }, (maxDuration + 2) * 1000);
+   }, i * 110);
+ }
 }
 
 function createFallingPetals() {
+ if (petalsStarted) return;
+ petalsStarted = true;
 
-  if (petalsStarted) return;
+ spawnPetalBatch(14, 4, 7);
+ setInterval(() => {
+   const isQrActive = !document.getElementById("qrPage")?.classList.contains("hidden");
+   spawnPetalBatch(isQrActive ? 3 : 1, 3.8, 7.5);
+ }, 420);
+}
 
-  petalsStarted = true;
+function renderSpotifyQR() {
+ if (qrRendered) return;
+ const canvas = document.getElementById("qrCanvas");
+ const fallbackImg = document.getElementById("qrFallbackImg");
 
-  const symbols = ["💗", "♥"];
+ const applyFallback = () => {
+   if (!fallbackImg) return;
+   if (canvas) canvas.style.display = "none";
+   fallbackImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=12&color=1b0610&bgcolor=ffffff&data=" + encodeURIComponent(SPOTIFY_TRACK_URL);
+   fallbackImg.style.display = "block";
+   qrRendered = true;
+ };
 
-  setInterval(() => {
-
-    const petal = document.createElement("div");
-
-    petal.className = "petal";
-
-    petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
-    petal.style.left = Math.random() * 100 + "vw";
-
-    petal.style.fontSize = (12 + Math.random() * 15) + "px";
-
-    petal.style.animationDuration = (4 + Math.random() * 5) + "s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(() => {
-
-      petal.remove();
-
-    }, 9000);
-
-  }, 350);
-
+ if (window.QRCode && typeof window.QRCode.toCanvas === "function" && canvas) {
+   window.QRCode.toCanvas(canvas, SPOTIFY_TRACK_URL, {
+     width: 210,
+     margin: 1,
+     color: {
+       dark: "#1b0610",
+       light: "#ffffff"
+     }
+   }, (err) => {
+     if (err) {
+       applyFallback();
+     } else {
+       qrRendered = true;
+     }
+   });
+ } else {
+   applyFallback();
+ }
 }
 
 function startMusic() {
-
-  const audio = document.getElementById("bgMusic");
-
-  const btn = document.getElementById("musicBtn");
-
-  if (!audio) return;
-
-  audio.muted = false;
-
-  audio.volume = 1;
-
-  audio.play().then(() => {
-
-    if (btn) btn.textContent = "🔊";
-
-  }).catch((err) => console.error("Audio start error:", err));
-
+ const audio = document.getElementById("bgMusic");
+ const btn = document.getElementById("musicBtn");
+ if (!audio) return;
+ audio.muted = false;
+ audio.volume = 1;
+ audio.play().then(() => {
+   if (btn) btn.textContent = "🔊";
+ }).catch((err) => console.error("Audio start error:", err));
 }
 
 function toggleMusic() {
-
-  const audio = document.getElementById("bgMusic");
-
-  const btn = document.getElementById("musicBtn");
-
-  if (!audio) return;
-
-  if (audio.paused) {
-
-    startMusic();
-
-  } else {
-
-    audio.pause();
-
-    if (btn) btn.textContent = "🔇";
-
-  }
-
+ const audio = document.getElementById("bgMusic");
+ const btn = document.getElementById("musicBtn");
+ if (!audio) return;
+ if (audio.paused) {
+   startMusic();
+ } else {
+   audio.pause();
+   if (btn) btn.textContent = "🔇";
+ }
 }
 
 document.addEventListener("click", (e) => {
-
-  if (e.target && e.target.id !== "musicBtn") {
-
-    startMusic();
-
-  }
-
+ if (e.target && e.target.id !== "musicBtn") {
+   startMusic();
+ }
 }, { once: true });
 
 const starMessages = [
-
-  "انتي نجمتي",
-   "اول مره اتكلمنا فيها مكنتش اعرف انك هتبقي يومي كله",
+"انتي نجمتي",
+  "اول مره اتكلمنا فيها مكنتش اعرف انك هتبقي يومي كله",
 
 "بحب اوقات هزارنا وضحكنا سوا",
-  
+ 
 "ضحكتك بتصلح اي يوم وحش",
-  
+ 
 "لو كل الدنيا ضدك انا جمبك وبحبك",
 "اجمل بنت عيني شافتها",
-  "نفسي اعمل معاكي ذكريات كتير حلوه",
+ "نفسي اعمل معاكي ذكريات كتير حلوه",
 "بحبك انهارده وكل يوم ولو رجع بيا الزمن هختارك تاني",
 ];
 
 const openedStars = new Set();
 
 document.querySelectorAll(".star-node").forEach((btn) => {
+ btn.addEventListener("click", () => {
+   const idx = Number(btn.dataset.star);
+   document.querySelectorAll(".star-node").forEach((n) => n.classList.remove("active"));
+   btn.classList.add("active", "visited");
+   openedStars.add(idx);
 
-  btn.addEventListener("click", () => {
-
-    const idx = Number(btn.dataset.star);
-
-    document.querySelectorAll(".star-node").forEach((n) => n.classList.remove("active"));
-
-    btn.classList.add("active", "visited");
-
-    openedStars.add(idx);
-
-    const textEl = document.getElementById("starMessageText");
-
-    const counterEl = document.getElementById("starCounter");
-
-    if (textEl) textEl.textContent = starMessages[idx] || "";
-
-    if (counterEl) counterEl.textContent = `${openedStars.size} / ${starMessages.length} نُجُومٍ`;
-
-  });
-
+   const textEl = document.getElementById("starMessageText");
+   const counterEl = document.getElementById("starCounter");
+   if (textEl) textEl.textContent = starMessages[idx] || "";
+   if (counterEl) counterEl.textContent = `${openedStars.size} / ${starMessages.length} نُجُومٍ`;
+ });
 });
 
 function showStarsPage() {
-
-  document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
-
-  const starsPage = document.getElementById("starsPage");
-
-  if (starsPage) starsPage.classList.remove("hidden");
-
+ document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
+ const starsPage = document.getElementById("starsPage");
+ if (starsPage) starsPage.classList.remove("hidden");
 }
 
 function goToFinalPage() {
+ document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
+ const finalPage = document.getElementById("finalPage");
+ if (finalPage) finalPage.classList.remove("hidden");
+ createFlowerHeart();
+ createFallingPetals();
+}
 
-  document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
-
-  const finalPage = document.getElementById("finalPage");
-
-  if (finalPage) finalPage.classList.remove("hidden");
-
-  createFlowerHeart();
-
-  createFallingPetals();
-
+function goToQrPage() {
+ document.querySelectorAll(".page").forEach((p) => p.classList.add("hidden"));
+ const qrPage = document.getElementById("qrPage");
+ if (qrPage) qrPage.classList.remove("hidden");
+ renderSpotifyQR();
+ createFallingPetals();
+ spawnPetalBatch(18, 3.5, 6.5);
 }
 </script>
 </body>
 </html>
- 
